@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Electrolysis Animation Board</title>
+<meta name="claude:search" content="Animated chalkboard on electrolysis for CIE 5070 Chemistry by teacher Aasia Khawar. Students step through ions moving, electron gain and loss, half equations and products for five electrolytes, then study selective discharge rules.">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:#12352d;color:#f4f7ef;font:16px/1.55 Nunito,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px}h1,h2,h3{font-family:Kalam,cursive;margin:.2em 0}
+header{text-align:center;border-bottom:3px dashed #ffd95a;padding-bottom:10px}header p{margin:0;color:#ffd95a;font-weight:900;font-size:1.2rem}h1{font-size:clamp(1.8rem,5vw,3rem)}
+nav,.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:700 .95rem Nunito,sans-serif;background:none;color:inherit;border:2px solid #8fb9a8;border-radius:20px;padding:6px 14px;cursor:pointer}
+button.on{background:#ffd95a;color:#12352d;border-color:#ffd95a}button:focus-visible{outline:3px solid #fff}
+svg{width:100%;max-width:640px;display:block;margin:auto}svg text{font-family:Nunito,sans-serif;font-weight:900;fill:#fff}
+.hook{font:700 1.25rem Kalam,cursive;color:#ffd95a}#say{min-height:4.8em;border-left:5px solid #ffd95a;padding:6px 12px;background:#0d2922}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.box{border:2px solid;border-radius:12px;padding:10px 14px}
+.a{border-color:#ff8a80}.a h3{color:#ff8a80}.c{border-color:#7fd4ff}.c h3{color:#7fd4ff}.s{border-color:#ffd95a;margin-top:12px}
+.eq{font-weight:900;font-size:1.15rem;background:#0d2922;padding:6px 8px;border-radius:6px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #8fb9a8;padding:6px;text-align:left;vertical-align:top}details{margin:8px 0}summary{cursor:pointer;color:#ffd95a;font-weight:700}
+</style></head><body><main>
+<header><p>Made by Teacher Aasia Khawar for 5070 Chemistry CIE</p><h1>⚡ Electrolysis: the great electron journey</h1>
+<div>Electrolysis is the breakdown of an ionic compound, molten or in aqueous solution, by passing electricity through it.</div></header>
+<p class="hook">Imagine you are a tiny ion swimming in a hot liquid. Someone switches on the battery… which way will you go?</p>
+<p><b>Remember PANIC:</b> Positive is Anode, Negative Is Cathode. <b>OIL RIG:</b> Oxidation Is Loss, Reduction Is Gain (of electrons).</p>
+<nav id="tabs"></nav>
+<h2 id="name"></h2><p class="hook" id="q"></p>
+<svg id="v" viewBox="0 0 640 430" role="img" aria-label="Animated electrolysis cell"></svg>
+<div class="ctl" id="steps"></div><div class="ctl"><button id="play">Pause</button></div>
+<div id="say" aria-live="polite"></div>
+<p>🟡 e⁻ = electron. Electrons travel in the <b>wires</b>; ions travel in the <b>electrolyte</b>.</p>
+<div class="two"><div class="box a"><h3>Anode (+): oxidation, electrons lost</h3><div id="an"></div></div>
+<div class="box c"><h3>Cathode (−): reduction, electrons gained</h3><div id="ca"></div></div></div>
+<div class="box s" id="sum"></div>
+
+<h2>🔮 Be the detective: who gets discharged?</h2>
+<p>In aqueous solution, water also gives H⁺ and OH⁻, so ions compete. With inert electrodes, three things decide: position of the metal in the reactivity series, ease of discharge of the anion, and concentration of the anion.</p>
+<div class="two"><div class="box c"><h3>Cations: ease of discharge increases ↓</h3>K⁺<br>Na⁺<br>Ca²⁺<br>Mg²⁺<br>Zn²⁺<br>Fe²⁺<br>Pb²⁺<br><b>H⁺</b><br>Cu²⁺<br>Ag⁺</div>
+<div class="box a"><h3>Anions: ease of discharge increases ↓</h3>SO₄²⁻ and NO₃⁻ (not discharged)<br>Cl⁻<br>Br⁻<br>I⁻<br>OH⁻<p>A high concentration of Cl⁻, Br⁻ or I⁻ lets the halide win over OH⁻.</p></div></div>
+<div class="box s"><h3>Four golden rules (aqueous, inert electrodes)</h3><ol>
+<li>List all ions, including H⁺ and OH⁻ from water.</li><li>Anode: a concentrated halide gives the halogen; otherwise expect oxygen.</li>
+<li>Cathode: a metal above hydrogen stays in solution and H₂ forms; a metal below hydrogen is deposited.</li><li>The ions left behind tell you what remains in solution.</li></ol></div>
+<h3>🧠 Challenge yourself</h3>
+<details><summary>Zinc sulfate and copper(II) sulfate solutions: what forms at a platinum cathode?</summary>ZnSO₄ contains Zn²⁺, H⁺, SO₄²⁻, OH⁻: hydrogen forms (2H⁺ + 2e⁻ → H₂). CuSO₄ contains Cu²⁺, H⁺, SO₄²⁻, OH⁻: copper forms (Cu²⁺ + 2e⁻ → Cu).</details>
+<details><summary>Concentrated hydrochloric acid, platinum electrodes: what do you see?</summary>Colourless bubbles of hydrogen at the cathode: 2H⁺ + 2e⁻ → H₂. Pale yellow-green chlorine at the anode: 2Cl⁻ → Cl₂ + 2e⁻. Overall: 2HCl → H₂ + Cl₂.</details>
+</main>
+<script>
+const H='H⁺',O='OH⁻';
+// c/a: [ion, number, atom]; sc/sa: spectator ions
+const D=[
+{t:'Molten PbBr₂',n:'Molten lead(II) bromide (carbon electrodes)',q:'A white solid refuses to conduct. Melt it, and a silvery metal appears. Where was it hiding?',c:['Pb²⁺',2,'Pb'],a:['Br⁻',4,'Br'],liq:'#d9e6c0',cp:'pool',ap:'Br₂',cc:'#b9c2cc',ac:'#c4652d',
+ce:'Pb²⁺(l) + 2e⁻ → Pb(l)',ae:'2Br⁻(l) → Br₂(g) + 2e⁻',o:'PbBr₂(l) → Pb(l) + Br₂(g)',co:'Grey bead of molten lead collects at the bottom.',ao:'Red-brown bromine vapour.',s:'Solid PbBr₂ cannot conduct because its ions are held in a lattice. Heating frees them. Use a fume cupboard: bromine is toxic.'},
+{t:'Molten NaCl',n:'Molten sodium chloride',q:'Table salt hides a violently reactive metal and a poisonous gas. Can electricity set them free?',c:['Na⁺',4,'Na'],a:['Cl⁻',4,'Cl'],liq:'#cfe8f5',cp:'float',ap:'Cl₂',cc:'#c9ced6',ac:'#c6e84a',
+ce:'Na⁺(l) + e⁻ → Na(l)',ae:'2Cl⁻(l) → Cl₂(g) + 2e⁻ (Cl⁻ → Cl + e⁻, then 2Cl → Cl₂)',o:'2NaCl(l) → 2Na(l) + Cl₂(g)',co:'Silvery-grey molten sodium.',ao:'Greenish-yellow chlorine gas.',s:'NaCl melts at 801 °C. It is a binary compound (two elements), so molten electrolysis gives a metal and a non-metal. This is how sodium is obtained.'},
+{t:'Dilute NaCl',n:'Dilute sodium chloride solution (platinum electrodes)',q:'You dissolved salt, yet you get no sodium and no chlorine. Who stole the show?',c:[H,4,'H'],a:[O,4,'OH'],sc:['Na⁺',2],sa:['Cl⁻',2],liq:'#9fd6f2',cp:'H₂',ap:'O₂',cc:'#fff',ac:'#9fe8ff',
+ce:'2H⁺(aq) + 2e⁻ → H₂(g)',ae:'4OH⁻(aq) → 2H₂O(l) + O₂(g) + 4e⁻',o:'2H₂O(l) → 2H₂(g) + O₂(g)',co:'Colourless hydrogen. It pops with a lighted splint.',ao:'Colourless oxygen. It relights a glowing splint.',s:'Na⁺ and Cl⁻ stay in solution. Water is used up, so the NaCl solution becomes more concentrated. Gas volumes H₂ : O₂ = 2 : 1.'},
+{t:'Aqueous CuSO₄',n:'Copper(II) sulfate solution (platinum electrodes)',q:'A blue solution slowly loses its colour. Where did the blue go?',c:['Cu²⁺',2,'Cu'],a:[O,4,'OH'],sc:[H,4],sa:['SO₄²⁻',2],liq:'#3f9fe0',cp:'coat',ap:'O₂',cc:'#d9774a',ac:'#9fe8ff',
+ce:'Cu²⁺(aq) + 2e⁻ → Cu(s)',ae:'4OH⁻(aq) → 2H₂O(l) + O₂(g) + 4e⁻',o:'2CuSO₄(aq) + 2H₂O(l) → 2Cu(s) + O₂(g) + 2H₂SO₄(aq)',co:'Reddish-brown copper coats the cathode.',ao:'Bubbles of colourless oxygen.',s:'The blue fades as Cu²⁺ ions are removed. H⁺ and SO₄²⁻ remain, so the solution becomes acidic.'},
+{t:'Concentrated NaCl',n:'Concentrated sodium chloride solution (inert electrodes)',q:'Same salt, same water, just more salt. Why does the anode product change?',c:[H,4,'H'],a:['Cl⁻',4,'Cl'],sc:['Na⁺',4],sa:[O,4],liq:'#8fcbe8',cp:'H₂',ap:'Cl₂',cc:'#fff',ac:'#c6e84a',
+ce:'2H⁺(aq) + 2e⁻ → H₂(g)',ae:'2Cl⁻(aq) → Cl₂(g) + 2e⁻',o:'2NaCl(aq) + 2H₂O(l) → H₂(g) + Cl₂(g) + 2NaOH(aq)',co:'Colourless hydrogen bubbles.',ao:'Pale yellow-green chlorine; bleaches damp litmus paper.',s:'Cl⁻ ions far outnumber OH⁻, so Cl⁻ is discharged. Na⁺ and OH⁻ remain: the solution becomes alkaline. Gas volumes H₂ : Cl₂ = 1 : 1.'}];
+const $=i=>document.getElementById(i),V=$('v');
+let d,P,step=0,t=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0;
+const names=['1. Free ions','2. Ions move','3. Electron transfer','4. Products'];
+const circ=(x,y,r,f,s='',tc='#102a24',o=1)=>`<g opacity="${o}"><circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" style="fill:${tc}">${s}</text></g>`;
+const txt=(x,y,s,f='#fff',z=15)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" style="fill:${f}">${s}</text>`;
+const mix=(a,b,k)=>a+(b-a)*k;
+function mk(){P=[];let i=0;const add=(l,cat,sp)=>{for(let j=0;j<l[1];j++,i++)P.push({s:l[0],at:l[2],cat,sp,j,x:230+(i*73)%180,y:190+(i*47)%150})};
+add(d.c,1,0);add(d.a,0,0);if(d.sc){add(d.sc,1,1);add(d.sa,0,1)}}
+function draw(T){
+const fade=d.t.includes('Cu')&&step==3?1-.6*t:d.t.includes('Cu')?1:.8;
+let s=`<path d="M170 140 L190 380 H450 L470 140" fill="none" stroke="#fff" stroke-width="4"/><path d="M175 165 L192 376 H448 L465 165Z" fill="${d.liq}" opacity="${.35*fade+.05}"/>
+<path d="M210 120 V45 H300 M340 45 H430 V120" fill="none" stroke="#ffb74d" stroke-width="4"/><path d="M300 25 V65 M340 35 V55" stroke="#fff" stroke-width="5"/>
+<rect x="198" y="115" width="24" height="240" fill="#59636b"/><rect x="418" y="115" width="24" height="240" fill="#59636b"/>`
++txt(285,22,'+','#ff8a80',24)+txt(358,22,'−','#7fd4ff',24)+txt(105,130,'ANODE (+)','#ff8a80')+txt(540,130,'CATHODE (−)','#7fd4ff')+txt(320,405,d.t+' electrolyte')+txt(320,90,step?'electron flow in wires':'switch about to close','#ffd95a',13);
+if(!d.t.startsWith('Molten'))s+='';else s+=txt(320,425,'🔥 heat keeps it molten 🔥','#ffb74d');
+if(step){const w=[[210,120],[210,45],[300,45]],z=[[340,45],[430,45],[430,120]];for(const p of[w,z])for(let k=0;k<3;k++){let u=((T/2000+k/3)%1)*2,n=u|0,f=u-n;s+=circ(mix(p[n][0],p[n+1][0],f),mix(p[n][1],p[n+1][1],f),7,'#ffd95a','−')}}
+for(const p of P){
+const side=p.cat?1:-1,ex=p.cat?404:236,ey=200+p.j*(p.sp?30:40)+(p.sp?15:0);
+let x=p.x+Math.sin(T/500+p.x)*9,y=p.y+Math.cos(T/600+p.y)*9;
+const k=step==0?0:step==1?t:1,tx=p.sp?ex-side*38:ex;
+x=mix(x,tx,k);y=mix(y,ey,k);
+const col=p.cat?'#7fd4ff':'#ff8a80';
+if(p.sp||step<2){s+=circ(x,y,17,col,p.s,'#102a24',p.sp?.7:1);continue}
+if(step==2){const done=t>.7;s+=circ(ex,ey,done?13:17,done?(p.cat?d.cc:d.ac):col,done?p.at:p.s);
+const n=p.s.includes('²')?2:1;if(t>.15&&!done)for(let e=0;e<n;e++){const f=(t-.15)/.55,from=p.cat?430:ex,to=p.cat?ex:210;s+=circ(mix(from,to,f),ey-6+e*13,6,'#ffd95a','−')}}
+}
+if(step==3){
+for(const cat of[0,1]){const pr=cat?d.cp:d.ap,col=cat?d.cc:d.ac,x=cat?404:236;
+if(pr=='pool')s+=`<ellipse cx="390" cy="368" rx="${15+35*t}" ry="${4+8*t}" fill="${col}"/>`+txt(390,372,'Pb(l)','#102a24',12);
+else if(pr=='coat')s+=`<rect x="${418-9*t}" y="185" width="${24+18*t}" height="170" rx="6" fill="${col}" opacity=".9"/>`+txt(430,275,'Cu','#102a24');
+else{const na=pr=='float';for(let i=0;i<6;i++){const u=(T/2600+i/6)%1,y=na?mix(300,170,u):mix(340,105,u);s+=circ(x+(cat?-1:1)*(22+Math.sin(u*9+i)*8),y,na?12:16,col,na?'Na':pr,'#102a24',.95)}}}
+if(d.ap=='O₂')s+=txt(250,370,'+ H₂O formed','#9fe8ff',13);
+}
+s+=txt(95,200,step==3?d.ap.replace('pool',''):'loses e⁻','#ff8a80')+txt(545,200,step==3?(d.cp=='pool'?'Pb':d.cp=='coat'?'Cu':d.cp=='float'?'Na':d.cp):'gains e⁻','#7fd4ff');
+V.innerHTML=s}
+function say(){const m=[
+`The ions are free to move. Present: <b>${[d.c,d.a,d.sc,d.sa].filter(Boolean).map(l=>l[0]).join(', ')}</b>. Predict: which will go left, and which right?`,
+`Current on! Opposite charges attract: positive cations go to the cathode (−), negative anions go to the anode (+).`,
+`<b>${d.a[0]}</b> gives electrons to the anode (oxidation). <b>${d.c[0]}</b> takes electrons from the cathode (reduction). Count them: 4 lost = 4 gained.`,
+`<b>Anode:</b> ${d.ao}<br><b>Cathode:</b> ${d.co}`];
+$('say').innerHTML=m[step];[...$('steps').children].forEach((b,i)=>b.className=i==step?'on':'')}
+function go(n){step=n;t=run?0:n==2?.5:1;say();draw(last)}
+function pick(i){d=D[i];mk();$('name').textContent=d.n;$('q').textContent='🤔 '+d.q;
+$('an').innerHTML=`<p class="eq">${d.ae}</p><p>${d.ao}</p>`;$('ca').innerHTML=`<p class="eq">${d.ce}</p><p>${d.co}</p>`;
+$('sum').innerHTML=`<h3>Overall equation (by electrolysis)</h3><p class="eq">${d.o}</p><p>${d.s}</p>`;
+[...$('tabs').children].forEach((b,j)=>b.className=i==j?'on':'');go(0)}
+const btn=(box,l,f)=>{const b=document.createElement('button');b.textContent=l;b.onclick=f;$(box).append(b)};
+D.forEach((x,i)=>btn('tabs',x.t,()=>pick(i)));names.forEach((n,i)=>btn('steps',n,()=>go(i)));
+$('play').textContent=run?'Pause':'Play';$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pause':'Play'};
+pick(0);
+let prev=0,clock=0;
+requestAnimationFrame(function f(now){const dt=Math.min(now-prev,50);prev=now;
+if(run){clock+=dt;last=clock;t+=dt/4500;if(t>1.6&&step<3)go(step+1);else{if(step==3&&t>1)t=1;if(step<3&&t>1){draw(clock);const k=t;t=1;draw(clock);t=k}else draw(clock)}}
+requestAnimationFrame(f)});
+</script></body></html>
